@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CellphoneS Admin — Quản trị hệ thống</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar" style="background:var(--cps-dark);">
+    <div class="topbar-inner">
+      <a href="admin.html" class="brand">
+        <span class="brand-badge" style="background:var(--cps-red);color:#fff;">A</span>
+        <span>CellphoneS <small style="font-weight:500;opacity:0.8;">Admin Portal</small></span>
+      </a>
+
+      <div class="nav-actions" style="margin-left:auto;">
+        <a href="index.html" class="btn btn-ghost-light">← Xem trang Khách hàng</a>
+        <button id="logoutBtn" class="btn btn-primary" type="button" style="display:none;">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Màn hình đăng nhập -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <span style="display:inline-block;background:var(--cps-red-soft);color:var(--cps-red);font-size:0.78rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px;">
+        QUẢN TRỊ VIÊN HỆ THỐNG
+      </span>
+      <h2 style="margin-bottom:6px;">Đăng nhập Admin</h2>
+      <p style="font-size:0.88rem;color:var(--cps-muted);margin-bottom:18px;">
+        Tài khoản demo: <strong>admin</strong> / Mật khẩu: <strong>123456</strong>
+      </p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminUser">Tên đăng nhập</label>
+          <input id="adminUser" type="text" value="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPass">Mật khẩu</label>
+          <input id="adminPass" type="password" value="123456" required />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Đăng nhập vào Dashboard</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dashboard chính -->
+  <main id="dashboardView" class="container" style="display:none;">
+    <section class="kpi-grid">
+      <div class="kpi-box accent">
+        <span>Doanh thu tạm tính</span>
+        <strong id="kpiRevenue">0₫</strong>
+      </div>
+      <div class="kpi-box">
+        <span>Tổng đơn hàng</span>
+        <strong id="kpiOrders">0</strong>
+      </div>
+      <div class="kpi-box">
+        <span>Sản phẩm đang bán</span>
+        <strong id="kpiProducts">0</strong>
+      </div>
+      <div class="kpi-box">
+        <span>Cảnh báo tồn thấp (≤ 5)</span>
+        <strong id="kpiLowStock">0</strong>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="cat-pills">
+        <button class="pill active" data-tab="products" type="button">Quản lý Sản phẩm &amp; Kho</button>
+        <button class="pill" data-tab="orders" type="button">Quản lý Đơn hàng</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="openAddProductBtn" class="btn btn-primary" type="button">+ Thêm sản phẩm</button>
+        <button id="resetDemoBtn" class="btn btn-outline" type="button">Khôi phục dữ liệu mẫu</button>
+      </div>
+    </div>
+
+    <!-- Tab Sản phẩm -->
+    <section id="tabProducts" class="admin-panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã SP</th>
+              <th>Tên sản phẩm &amp; Mô tả</th>
+              <th>Danh mục</th>
+              <th>Giá bán</th>
+              <th>Tồn kho</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab Đơn hàng -->
+    <section id="tabOrders" class="admin-panel" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+        <h3>Danh sách đơn hàng từ khách hàng</h3>
+        <select id="orderFilter" class="select-control">
+          <option value="Tất cả">Tất cả trạng thái</option>
+          <option value="Chờ xác nhận">Chờ xác nhận</option>
+          <option value="Đang xử lý / Giao hàng">Đang xử lý / Giao hàng</option>
+          <option value="Hoàn thành">Hoàn thành</option>
+          <option value="Đã hủy">Đã hủy</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã đơn</th>
+              <th>Khách hàng</th>
+              <th>Sản phẩm đặt</th>
+              <th>Kênh nhận hàng</th>
+              <th>Tổng tiền</th>
+              <th>Cập nhật trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrderTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Thêm / Sửa sản phẩm -->
+  <div id="productModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Thêm sản phẩm mới</h3>
+        <button id="closeProductModalBtn" class="close-btn" type="button">✕</button>
+      </div>
+
+      <form id="productForm">
+        <input id="prodEditId" type="hidden" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="prodName">Tên sản phẩm</label>
+            <input id="prodName" type="text" required placeholder="VD: iPhone 16 128GB" />
+          </div>
+          <div class="form-group">
+            <label for="prodCat">Danh mục</label>
+            <select id="prodCat">
+              <option value="Điện thoại">Điện thoại</option>
+              <option value="Laptop">Laptop</option>
+              <option value="Âm thanh & Phụ kiện">Âm thanh &amp; Phụ kiện</option>
+              <option value="SmartHome">SmartHome</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prodStock">Số lượng tồn kho</label>
+            <input id="prodStock" type="number" min="0" required value="10" />
+          </div>
+          <div class="form-group">
+            <label for="prodPrice">Giá bán (VNĐ)</label>
+            <input id="prodPrice" type="number" min="0" required placeholder="19990000" />
+          </div>
+          <div class="form-group">
+            <label for="prodOldPrice">Giá niêm yết cũ (VNĐ)</label>
+            <input id="prodOldPrice" type="number" min="0" placeholder="22990000" />
+          </div>
+          <div class="form-group full">
+            <label for="prodDesc">Mô tả ngắn</label>
+            <textarea id="prodDesc" rows="3" required placeholder="Thông số nổi bật, chính sách bảo hành..."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Lưu sản phẩm</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

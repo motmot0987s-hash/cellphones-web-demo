@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CellphoneS Demo — Cửa hàng trực tuyến</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">S</span>
+        <span>CellphoneS <small style="font-weight:500;opacity:0.85;">Store</small></span>
+      </a>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Tìm điện thoại, laptop, tai nghe, SmartHome..." />
+      </div>
+
+      <div class="nav-actions">
+        <button id="openTrackBtn" class="btn btn-ghost-light" type="button">Tra cứu đơn</button>
+        <button id="openCartBtn" class="btn btn-ghost-light" type="button">
+          Giỏ hàng <span id="cartCount" class="badge-count">0</span>
+        </button>
+        <a href="admin.html" class="btn btn-dark">Trang Admin →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-tag">MÔ HÌNH BÁN LẺ ĐA KÊNH • OMNI-CHANNEL DEMO</span>
+        <h1>Hệ thống bán lẻ công nghệ chính hãng &amp; Hệ sinh thái Smember</h1>
+        <p>
+          Đặt hàng trực tuyến, chọn nhận ngay tại cửa hàng gần nhất (Click &amp; Collect) hoặc giao nhanh nội thành.
+          Áp dụng ưu đãi học sinh – sinh viên <strong>S-Student giảm thêm 5%</strong>.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="#catalog" class="btn btn-primary">Mua sắm ngay</a>
+          <a href="admin.html" class="btn btn-ghost-light">Mở trang Quản trị Admin</a>
+        </div>
+      </div>
+
+      <div class="hero-perks">
+        <div class="perk-card">
+          <strong>Click &amp; Collect</strong>
+          <span>Đặt online – nhận máy tại 170+ shop</span>
+        </div>
+        <div class="perk-card">
+          <strong>S-Student (-5%)</strong>
+          <span>Đặc quyền học sinh – sinh viên</span>
+        </div>
+        <div class="perk-card">
+          <strong>Thu cũ đổi mới</strong>
+          <span>Trợ giá lên đời minh bạch</span>
+        </div>
+        <div class="perk-card">
+          <strong>Điện Thoại Vui</strong>
+          <span>Bảo hành &amp; sửa chữa đồng bộ</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="toolbar">
+      <div class="cat-pills">
+        <button class="pill active" data-cat="Tất cả" type="button">Tất cả</button>
+        <button class="pill" data-cat="Điện thoại" type="button">Điện thoại</button>
+        <button class="pill" data-cat="Laptop" type="button">Laptop</button>
+        <button class="pill" data-cat="Âm thanh & Phụ kiện" type="button">Âm thanh &amp; Phụ kiện</button>
+        <button class="pill" data-cat="SmartHome" type="button">SmartHome</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span id="resultCount" style="font-size:0.88rem;color:var(--cps-muted);font-weight:600;"></span>
+        <select id="sortSelect" class="select-control" aria-label="Sắp xếp">
+          <option value="default">Sắp xếp: Nổi bật</option>
+          <option value="price-asc">Giá: Thấp → Cao</option>
+          <option value="price-desc">Giá: Cao → Thấp</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="productGrid" class="product-grid"></section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>CellphoneS Web Demo</strong> — Môn Quản trị doanh nghiệp và Marketing (Nhóm 4)
+      </div>
+      <div>
+        Dữ liệu đồng bộ trực tiếp với <a href="admin.html" style="color:#fda4af;text-decoration:underline;">Trang Quản trị Admin</a> qua trình duyệt (GitHub Pages Ready).
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Giỏ hàng & Đặt hàng -->
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Giỏ hàng &amp; Đặt hàng đa kênh</h3>
+        <button id="closeCartBtn" class="close-btn" type="button">✕</button>
+      </div>
+
+      <div id="cartItemsList" class="cart-list"></div>
+
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:0.9rem;font-weight:600;color:var(--cps-teal);cursor:pointer;">
+        <input id="studentDiscountCheck" type="checkbox" />
+        Áp dụng ưu đãi S-Student / S-Teacher (Giảm thêm 5%)
+      </label>
+
+      <div class="summary-box">
+        <div class="summary-line"><span>Tạm tính:</span><strong id="cartSubtotal">0₫</strong></div>
+        <div class="summary-line"><span>Ưu đãi S-Student:</span><strong id="cartDiscount" style="color:var(--cps-teal);">0₫</strong></div>
+        <div class="summary-line total"><span>Tổng thanh toán:</span><span id="cartTotal">0₫</span></div>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName">Họ và tên khách hàng</label>
+            <input id="custName" type="text" required placeholder="VD: Nguyễn Văn A" />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Số điện thoại</label>
+            <input id="custPhone" type="tel" required placeholder="VD: 0912345678" />
+          </div>
+          <div class="form-group full">
+            <label for="custChannel">Hình thức nhận hàng</label>
+            <select id="custChannel">
+              <option value="Nhận tại cửa hàng (Thái Hà - HN)">Nhận tại cửa hàng (Thái Hà - Hà Nội)</option>
+              <option value="Nhận tại cửa hàng (Quận 1 - TP.HCM)">Nhận tại cửa hàng (Quận 1 - TP.HCM)</option>
+              <option value="Giao hàng tận nơi">Giao hàng nhanh tận nơi</option>
+            </select>
+          </div>
+        </div>
+        <button id="checkoutSubmitBtn" class="btn btn-primary" style="width:100%;" type="submit">
+          Xác nhận đặt hàng
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Chi tiết sản phẩm -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Thông tin sản phẩm</h3>
+        <button id="closeDetailBtn" class="close-btn" type="button">✕</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Tra cứu đơn hàng -->
+  <div id="trackModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Tra cứu đơn hàng trực tuyến</h3>
+        <button id="closeTrackBtn" class="close-btn" type="button">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <input id="trackInput" class="select-control" style="flex:1;" type="text" placeholder="Nhập mã đơn (VD: CPS-1001) hoặc SĐT..." />
+        <button id="trackBtn" class="btn btn-primary" type="button">Tìm kiếm</button>
+      </div>
+      <div id="trackResults" class="cart-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/store.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>
