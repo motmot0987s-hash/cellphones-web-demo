@@ -1,13 +1,67 @@
 let activeCategory = "Tất cả";
 let searchQuery = "";
 let sortBy = "default";
+let currentSlide = 0;
+let sliderTimer = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   Store.init();
+  initHeroSlider();
   bindEvents();
   renderProducts();
   updateCartBadge();
 });
+
+function initHeroSlider() {
+  const track = document.getElementById("slidesTrack");
+  const dotsWrap = document.getElementById("sliderDots");
+  const slider = document.getElementById("heroSlider");
+  if (!track || !dotsWrap || !slider) return;
+
+  const totalSlides = track.children.length;
+  dotsWrap.innerHTML = Array.from({ length: totalSlides }, (_, idx) =>
+    `<button class="slider-dot ${idx === 0 ? "active" : ""}" type="button" aria-label="Slide ${idx + 1}" onclick="goToSlide(${idx})"></button>`
+  ).join("");
+
+  document.getElementById("prevSlideBtn").addEventListener("click", () => goToSlide(currentSlide - 1));
+  document.getElementById("nextSlideBtn").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+  slider.addEventListener("mouseenter", stopSliderAuto);
+  slider.addEventListener("mouseleave", startSliderAuto);
+  startSliderAuto();
+}
+
+function goToSlide(index) {
+  const track = document.getElementById("slidesTrack");
+  if (!track) return;
+  const totalSlides = track.children.length;
+  currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+  track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+  document.querySelectorAll("#sliderDots .slider-dot").forEach((dot, idx) => {
+    dot.classList.toggle("active", idx === currentSlide);
+  });
+}
+
+function startSliderAuto() {
+  stopSliderAuto();
+  sliderTimer = setInterval(() => goToSlide(currentSlide + 1), 4000);
+}
+
+function stopSliderAuto() {
+  if (sliderTimer) {
+    clearInterval(sliderTimer);
+    sliderTimer = null;
+  }
+}
+
+function goToCategoryFromSlide(category) {
+  activeCategory = category;
+  document.querySelectorAll(".pill[data-cat]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.cat === category);
+  });
+  renderProducts();
+}
 
 function bindEvents() {
   document.getElementById("searchInput").addEventListener("input", (e) => {

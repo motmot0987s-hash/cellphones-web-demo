@@ -184,23 +184,51 @@ textarea {
   font-weight: 800;
 }
 
-/* Hero Banner */
-.hero {
+/* Hero Slider (Carousel tự động chuyển slide) */
+.hero-slider {
   margin-top: 20px;
-  background: linear-gradient(120deg, #1a1d24 0%, #2c1218 55%, #b30014 100%);
-  color: var(--cps-white);
+  position: relative;
   border-radius: 16px;
-  padding: 28px 30px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--cps-dark);
+}
+
+.slides-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-slide {
+  min-width: 100%;
+  color: var(--cps-white);
+  padding: 32px 54px;
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 24px;
   align-items: center;
-  box-shadow: var(--shadow);
+}
+
+.hero-slide.theme-red {
+  background: linear-gradient(120deg, #1a1d24 0%, #3b0d14 55%, #b30014 100%);
+}
+
+.hero-slide.theme-dark {
+  background: linear-gradient(120deg, #0f172a 0%, #1e293b 55%, #0f766e 100%);
+}
+
+.hero-slide.theme-amber {
+  background: linear-gradient(120deg, #1a1d24 0%, #3b1f0b 55%, #b45309 100%);
+}
+
+.hero-slide.theme-blue {
+  background: linear-gradient(120deg, #111827 0%, #1e3a8a 60%, #d70018 100%);
 }
 
 .hero-tag {
   display: inline-block;
-  background: rgba(215, 0, 24, 0.25);
+  background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: #fecdd3;
   font-size: 0.78rem;
@@ -210,16 +238,16 @@ textarea {
   margin-bottom: 10px;
 }
 
-.hero h1 {
-  font-size: 1.85rem;
+.hero-slide h1 {
+  font-size: 1.8rem;
   line-height: 1.25;
   margin-bottom: 10px;
 }
 
-.hero p {
+.hero-slide p {
   color: #e2e8f0;
   font-size: 0.96rem;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .hero-perks {
@@ -229,8 +257,8 @@ textarea {
 }
 
 .perk-card {
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
   padding: 12px;
 }
@@ -244,6 +272,61 @@ textarea {
 .perk-card span {
   font-size: 0.8rem;
   color: #cbd5e1;
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.55);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  transition: 0.15s ease;
+}
+
+.slider-arrow:hover {
+  background: var(--cps-red);
+}
+
+.slider-arrow.prev {
+  left: 10px;
+}
+
+.slider-arrow.next {
+  right: 10px;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.slider-dot.active {
+  width: 26px;
+  background: var(--cps-white);
 }
 
 /* Filter Bar */
@@ -706,8 +789,9 @@ footer {
 }
 
 @media (max-width: 860px) {
-  .hero {
+  .hero-slide {
     grid-template-columns: 1fr;
+    padding: 24px 20px 36px;
   }
   .kpi-grid {
     grid-template-columns: repeat(2, 1fr);

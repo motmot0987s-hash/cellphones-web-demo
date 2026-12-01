@@ -1,8 +1,8 @@
-# CellphoneS Web Demo (Trang Khách hàng & Trang Admin)
+# CellphoneS Web Demo (Trang Khách hàng & Trang Admin tách biệt)
 
-Website tĩnh đơn giản minh họa mô hình bán lẻ đa kênh (Omni-channel) của **CellphoneS**, gồm:
-- **`index.html` — Trang Khách hàng:** Tìm kiếm, lọc danh mục, xem chi tiết, thêm vào giỏ hàng, áp dụng ưu đãi **S-Student (-5%)**, đặt hàng (nhận tại cửa hàng hoặc giao tận nơi) và tra cứu trạng thái đơn hàng.
-- **`admin.html` — Trang Quản trị Admin:** Đăng nhập (`admin` / `123456`), xem KPI doanh thu/tồn kho, thêm/sửa/xóa sản phẩm (CRUD), và cập nhật trạng thái đơn hàng do khách đặt.
+Website tĩnh minh họa mô hình bán lẻ đa kênh (Omni-channel) của **CellphoneS**, tách riêng hoàn toàn 2 phân hệ:
+- **`index.html` — Trang Khách hàng:** Banner slider tự động chuyển slide (4 giây/lần) kèm link động chọn nhanh danh mục, tìm kiếm, lọc sản phẩm, giỏ hàng áp dụng **S-Student (-5%)**, đặt hàng đa kênh và tra cứu đơn hàng. **Không hiển thị link tới trang Admin.**
+- **`admin.html` — Trang Quản trị riêng:** Truy cập bằng đường dẫn riêng `/admin.html`, đăng nhập riêng (không lộ gợi ý mật khẩu trên giao diện), quản lý KPI, sản phẩm (CRUD) và đơn hàng.
 
 > **Lưu ý kỹ thuật:** Dữ liệu được lưu bằng `localStorage` của trình duyệt nên đồng bộ tức thì giữa `index.html` và `admin.html` trên cùng trình duyệt, đồng thời chạy trực tiếp trên **GitHub Pages** mà không cần cài server hay database.
 

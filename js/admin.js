@@ -1,14 +1,26 @@
+const ADMIN_AUTH_HASH = "826fa9dffc3e576edcc574c5f1aa3c862ae3fb0aaee5b3b021b12f0083f5d31d";
+
 document.addEventListener("DOMContentLoaded", () => {
   Store.init();
   checkAuth();
   bindAdminEvents();
 });
 
+async function sha256Hex(text) {
+  const buf = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
 function checkAuth() {
   const isLogged = sessionStorage.getItem(STORE_KEYS.ADMIN_SESSION) === "true";
   document.getElementById("loginView").style.display = isLogged ? "none" : "grid";
   document.getElementById("dashboardView").style.display = isLogged ? "block" : "none";
   document.getElementById("logoutBtn").style.display = isLogged ? "inline-flex" : "none";
+  const storeLink = document.getElementById("storeLinkBtn");
+  if (storeLink) storeLink.style.display = isLogged ? "inline-flex" : "none";
 
   if (isLogged) {
     renderDashboard();
@@ -16,16 +28,18 @@ function checkAuth() {
 }
 
 function bindAdminEvents() {
-  document.getElementById("loginForm").addEventListener("submit", (e) => {
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const user = document.getElementById("adminUser").value.trim();
     const pass = document.getElementById("adminPass").value.trim();
-    if (user === "admin" && pass === "123456") {
+    const hash = await sha256Hex(`${user}:${pass}`);
+    if (hash === ADMIN_AUTH_HASH) {
       sessionStorage.setItem(STORE_KEYS.ADMIN_SESSION, "true");
+      e.target.reset();
       checkAuth();
       showToast("Đăng nhập quản trị thành công!");
     } else {
-      showToast("Sai tài khoản hoặc mật khẩu! (Demo: admin / 123456)");
+      showToast("Sai tài khoản hoặc mật khẩu quản trị!");
     }
   });
 

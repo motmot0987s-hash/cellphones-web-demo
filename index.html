@@ -23,44 +23,86 @@
         <button id="openCartBtn" class="btn btn-ghost-light" type="button">
           Giỏ hàng <span id="cartCount" class="badge-count">0</span>
         </button>
-        <a href="admin.html" class="btn btn-dark">Trang Admin →</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div>
-        <span class="hero-tag">MÔ HÌNH BÁN LẺ ĐA KÊNH • OMNI-CHANNEL DEMO</span>
-        <h1>Hệ thống bán lẻ công nghệ chính hãng &amp; Hệ sinh thái Smember</h1>
-        <p>
-          Đặt hàng trực tuyến, chọn nhận ngay tại cửa hàng gần nhất (Click &amp; Collect) hoặc giao nhanh nội thành.
-          Áp dụng ưu đãi học sinh – sinh viên <strong>S-Student giảm thêm 5%</strong>.
-        </p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="#catalog" class="btn btn-primary">Mua sắm ngay</a>
-          <a href="admin.html" class="btn btn-ghost-light">Mở trang Quản trị Admin</a>
+    <!-- Banner Slider động tự dịch chuyển từng slide + link động chọn danh mục -->
+    <section id="heroSlider" class="hero-slider" aria-label="Khuyến mãi nổi bật">
+      <div id="slidesTrack" class="slides-track">
+        <div class="hero-slide theme-red">
+          <div>
+            <span class="hero-tag">SLIDE 1/4 • FLAGSHIP 2026 • THU CŨ ĐỔI MỚI</span>
+            <h1>iPhone 16 Pro Max &amp; Galaxy S25 Ultra giá tốt</h1>
+            <p>
+              Trợ giá lên đời hấp dẫn, trả góp 0% và nhận máy ngay trong 2 giờ tại hệ thống hơn 170 cửa hàng CellphoneS.
+            </p>
+            <a href="#catalog" class="btn btn-primary" onclick="goToCategoryFromSlide('Điện thoại')">Xem Điện thoại ngay →</a>
+          </div>
+          <div class="hero-perks">
+            <div class="perk-card"><strong>Click &amp; Collect</strong><span>Đặt online – nhận tại shop</span></div>
+            <div class="perk-card"><strong>Trả góp 0%</strong><span>Duyệt hồ sơ nhanh chóng</span></div>
+            <div class="perk-card"><strong>Thu cũ đổi mới</strong><span>Trợ giá lên đời minh bạch</span></div>
+            <div class="perk-card"><strong>Chính hãng VN/A</strong><span>Bảo hành toàn quốc</span></div>
+          </div>
+        </div>
+
+        <div class="hero-slide theme-dark">
+          <div>
+            <span class="hero-tag">SLIDE 2/4 • ĐẶC QUYỀN S-STUDENT (-5%)</span>
+            <h1>Laptop học tập &amp; Gaming giảm thêm cho Sinh viên</h1>
+            <p>
+              Xác thực thẻ học sinh – sinh viên để nhận mức giá ưu đãi riêng trên MacBook Air M3, ASUS TUF Gaming và nhiều mẫu laptop khác.
+            </p>
+            <a href="#catalog" class="btn btn-primary" onclick="goToCategoryFromSlide('Laptop')">Khám phá Laptop →</a>
+          </div>
+          <div class="hero-perks">
+            <div class="perk-card"><strong>Giảm thêm 5%</strong><span>Dành cho S-Student / S-Teacher</span></div>
+            <div class="perk-card"><strong>Cấu hình đa dạng</strong><span>Văn phòng, đồ họa, lập trình</span></div>
+            <div class="perk-card"><strong>Tặng balo / chuột</strong><span>Combo phụ kiện đồng bộ</span></div>
+            <div class="perk-card"><strong>Hỗ trợ cài đặt</strong><span>Tại cửa hàng &amp; online</span></div>
+          </div>
+        </div>
+
+        <div class="hero-slide theme-amber">
+          <div>
+            <span class="hero-tag">SLIDE 3/4 • ÂM THANH &amp; PHỤ KIỆN CHÍNH HÃNG</span>
+            <h1>AirPods Pro 2, Marshall &amp; Phụ kiện sạc nhanh</h1>
+            <p>
+              Nâng cấp trải nghiệm nghe nhạc và làm việc mỗi ngày với bộ sưu tập tai nghe, loa Bluetooth và sạc dự phòng chuẩn Qi2.
+            </p>
+            <a href="#catalog" class="btn btn-primary" onclick="goToCategoryFromSlide('Âm thanh & Phụ kiện')">Mua Âm thanh &amp; Phụ kiện →</a>
+          </div>
+          <div class="hero-perks">
+            <div class="perk-card"><strong>Trải nghiệm trực tiếp</strong><span>Nghe thử tại quầy</span></div>
+            <div class="perk-card"><strong>1 đổi 1 nhanh</strong><span>Theo chính sách hãng</span></div>
+            <div class="perk-card"><strong>Smember tích điểm</strong><span>Ưu đãi hạng SNEW / SVIP</span></div>
+            <div class="perk-card"><strong>Giao nhanh 2 giờ</strong><span>Nội thành HN &amp; TP.HCM</span></div>
+          </div>
+        </div>
+
+        <div class="hero-slide theme-blue">
+          <div>
+            <span class="hero-tag">SLIDE 4/4 • SMARTHOME &amp; HẬU MÃI ĐIỆN THOẠI VUI</span>
+            <h1>Hệ sinh thái Nhà thông minh &amp; Chăm sóc trọn đời</h1>
+            <p>
+              Robot hút bụi Xiaomi, thiết bị SmartHome đồng bộ cùng hệ thống sửa chữa Điện Thoại Vui và bảo hành ủy quyền Apple CareS.
+            </p>
+            <a href="#catalog" class="btn btn-primary" onclick="goToCategoryFromSlide('SmartHome')">Xem SmartHome →</a>
+          </div>
+          <div class="hero-perks">
+            <div class="perk-card"><strong>SmartHome thông minh</strong><span>Điều khiển qua App</span></div>
+            <div class="perk-card"><strong>Điện Thoại Vui</strong><span>Sửa chữa minh bạch</span></div>
+            <div class="perk-card"><strong>Apple CareS</strong><span>Bảo hành ủy quyền</span></div>
+            <div class="perk-card"><strong>Tra cứu online</strong><span>Theo dõi đơn &amp; bảo hành</span></div>
+          </div>
         </div>
       </div>
 
-      <div class="hero-perks">
-        <div class="perk-card">
-          <strong>Click &amp; Collect</strong>
-          <span>Đặt online – nhận máy tại 170+ shop</span>
-        </div>
-        <div class="perk-card">
-          <strong>S-Student (-5%)</strong>
-          <span>Đặc quyền học sinh – sinh viên</span>
-        </div>
-        <div class="perk-card">
-          <strong>Thu cũ đổi mới</strong>
-          <span>Trợ giá lên đời minh bạch</span>
-        </div>
-        <div class="perk-card">
-          <strong>Điện Thoại Vui</strong>
-          <span>Bảo hành &amp; sửa chữa đồng bộ</span>
-        </div>
-      </div>
+      <button id="prevSlideBtn" class="slider-arrow prev" type="button" aria-label="Slide trước">‹</button>
+      <button id="nextSlideBtn" class="slider-arrow next" type="button" aria-label="Slide tiếp theo">›</button>
+      <div id="sliderDots" class="slider-dots" aria-label="Chọn slide"></div>
     </section>
 
     <section id="catalog" class="toolbar">
@@ -88,10 +130,10 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <strong>CellphoneS Web Demo</strong> — Môn Quản trị doanh nghiệp và Marketing (Nhóm 4)
+        <strong>CellphoneS Store</strong> — Hệ thống bán lẻ điện thoại, laptop, phụ kiện &amp; SmartHome chính hãng.
       </div>
       <div>
-        Dữ liệu đồng bộ trực tiếp với <a href="admin.html" style="color:#fda4af;text-decoration:underline;">Trang Quản trị Admin</a> qua trình duyệt (GitHub Pages Ready).
+        Hỗ trợ mua hàng đa kênh • Bảo hành &amp; sửa chữa đồng bộ tại Điện Thoại Vui.
       </div>
     </div>
   </footer>
